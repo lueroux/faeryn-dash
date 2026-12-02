@@ -21,6 +21,13 @@ project follows [Semantic Versioning](https://semver.org/).
   - Update checker, README, OpenAPI contact and Docker image now point at
     `lueroux/faeryn-dash` (`ghcr.io/lueroux/faeryn-dash`).
 
+### Fixed
+- `ListExclusions` and `ListExcludedCandidatesForRule` now break `excluded_at`
+  ties by insertion order (`e.id DESC`). Identical timestamps used to sort
+  arbitrarily on machines with coarse wall-clock granularity (e.g. Windows).
+- `TestDeleteStaleLibraryItemsKeepsFresh` no longer depends on sub-millisecond
+  wall-clock resolution; it backdates the stale item explicitly.
+
 ### Unchanged (backward compatibility)
 - Internal identifiers keep the `streammon` name so existing installs keep
   working: Go module path, binary and `cmd/streammon`, Docker user, default

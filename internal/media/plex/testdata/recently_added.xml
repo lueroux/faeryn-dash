@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaContainer size="2">
+  <Video ratingKey="12345" type="movie" title="Oppenheimer" year="2023" thumb="/library/metadata/12345/thumb/1699000000" addedAt="1706900000" />
+  <Video ratingKey="11111" type="movie" title="Inception" year="2010" addedAt="1706700000" />
+</MediaContainer>

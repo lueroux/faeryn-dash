@@ -182,7 +182,7 @@ func (s *Store) ListExclusions(ctx context.Context, opts models.ExclusionListOpt
 		return nil, fmt.Errorf("count exclusions: %w", err)
 	}
 
-	orderBy := "e.excluded_at DESC"
+	orderBy := "e.excluded_at DESC, e.id DESC"
 	if col, ok := validExclusionSortColumns[opts.SortBy]; ok {
 		dir := "DESC"
 		if opts.SortOrder == "asc" {
@@ -252,7 +252,7 @@ func (s *Store) ListExcludedCandidatesForRule(ctx context.Context, ruleID int64,
 		return nil, fmt.Errorf("count excluded candidates: %w", err)
 	}
 
-	orderBy := "e.excluded_at DESC"
+	orderBy := "e.excluded_at DESC, e.id DESC"
 	if col, ok := validExclusionSortColumns[opts.SortBy]; ok {
 		dir := "DESC"
 		if opts.SortOrder == "asc" {

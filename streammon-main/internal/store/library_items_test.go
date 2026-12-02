@@ -188,6 +188,17 @@ func TestDeleteStaleLibraryItemsKeepsFresh(t *testing.T) {
 	cutoff := time.Now().UTC()
 	time.Sleep(10 * time.Millisecond) // Ensure time difference
 
+	// Backdate the stale item's synced_at so it unambiguously precedes the
+	// cutoff. The sleep above is not enough on machines with a coarse
+	// wall-clock granularity (Windows can have ~0.5ms or worse), where both
+	// upserts land on the same clock tick.
+	if _, err := s.db.Exec(
+		`UPDATE library_items SET synced_at = ? WHERE item_id = 'stale'`,
+		cutoff.Add(-time.Hour),
+	); err != nil {
+		t.Fatal(err)
+	}
+
 	// Insert second item (will be "fresh" - synced after cutoff)
 	items2 := []models.LibraryItemCache{
 		{ServerID: srv.ID, LibraryID: "lib1", ItemID: "fresh", MediaType: models.MediaTypeMovie, Title: "Fresh", AddedAt: now},
