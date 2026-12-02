@@ -181,7 +181,7 @@ export function OIDCForm({ settings, onClose, onSaved }: OIDCFormProps) {
               type="text"
               value={form.redirect_url}
               onChange={e => setField('redirect_url', e.target.value)}
-              placeholder="https://streammon.example.com/auth/oidc/callback"
+              placeholder="https://faeryn.example.com/auth/oidc/callback"
               className={formInputClass}
             />
             <p className="text-xs text-muted dark:text-muted-dark mt-1">
@@ -196,7 +196,7 @@ export function OIDCForm({ settings, onClose, onSaved }: OIDCFormProps) {
               type="text"
               value={form.admin_group}
               onChange={e => setField('admin_group', e.target.value)}
-              placeholder="streammon-admins"
+              placeholder="faeryn-admins"
               className={formInputClass}
             />
             <p className="text-xs text-muted dark:text-muted-dark mt-1">

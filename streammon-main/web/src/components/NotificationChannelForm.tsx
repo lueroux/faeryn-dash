@@ -346,7 +346,7 @@ function renderConfigFields(
               type="text"
               value={(config.topic as string) ?? ''}
               onChange={e => updateField('topic', e.target.value)}
-              placeholder="my-streammon-alerts"
+              placeholder="my-faeryn-alerts"
               className={formInputClass}
             />
           </div>

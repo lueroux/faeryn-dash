@@ -61,7 +61,7 @@ describe('Layout', () => {
   })
 
   afterEach(() => {
-    document.title = 'StreamMon'
+    document.title = 'Faeryn'
   })
 
   it('renders sidebar nav links', () => {

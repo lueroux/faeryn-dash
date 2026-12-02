@@ -27,7 +27,7 @@ describe('getClientId', () => {
 describe('plexHeaders', () => {
   it('returns required Plex headers', () => {
     const headers = plexHeaders()
-    expect(headers['X-Plex-Product']).toBe('StreamMon')
+    expect(headers['X-Plex-Product']).toBe('Faeryn')
     expect(headers['X-Plex-Client-Identifier']).toBeTruthy()
     expect(headers['Accept']).toBe('application/json')
   })
@@ -78,7 +78,7 @@ describe('getAuthUrl', () => {
     expect(url).toContain('https://app.plex.tv/auth/#!?')
     expect(url).toContain('clientID=my-client-id')
     expect(url).toContain('code=ABCD')
-    expect(url).toContain('context%5Bdevice%5D%5Bproduct%5D=StreamMon')
+    expect(url).toContain('context%5Bdevice%5D%5Bproduct%5D=Faeryn')
   })
 })
 

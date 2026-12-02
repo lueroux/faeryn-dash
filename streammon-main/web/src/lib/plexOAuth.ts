@@ -46,13 +46,13 @@ export function getClientId(): string {
 
 export function plexHeaders(): Record<string, string> {
   return {
-    'X-Plex-Product': 'StreamMon',
+    'X-Plex-Product': 'Faeryn',
     'X-Plex-Version': '1.0.0',
     'X-Plex-Client-Identifier': getClientId(),
     'X-Plex-Platform': 'Web',
     'X-Plex-Platform-Version': navigator.userAgent,
     'X-Plex-Device': 'Browser',
-    'X-Plex-Device-Name': 'StreamMon Web',
+    'X-Plex-Device-Name': 'Faeryn Web',
     'Accept': 'application/json',
   }
 }
@@ -85,7 +85,7 @@ export function getAuthUrl(clientId: string, code: string): string {
   const params = new URLSearchParams({
     clientID: clientId,
     code,
-    'context[device][product]': 'StreamMon',
+    'context[device][product]': 'Faeryn',
   })
   return `https://app.plex.tv/auth/#!?${params.toString()}`
 }

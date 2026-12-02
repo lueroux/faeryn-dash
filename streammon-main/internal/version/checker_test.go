@@ -153,8 +153,8 @@ func TestCompareSemver(t *testing.T) {
 
 func TestCheck_HTTPMock(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if ua := r.Header.Get("User-Agent"); ua != "StreamMon/1.0.0" {
-			t.Errorf("expected User-Agent=StreamMon/1.0.0, got %s", ua)
+		if ua := r.Header.Get("User-Agent"); ua != "Faeryn/1.0.0" {
+			t.Errorf("expected User-Agent=Faeryn/1.0.0, got %s", ua)
 		}
 		resp := gitHubRelease{
 			TagName: "v2.0.0",

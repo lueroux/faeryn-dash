@@ -154,8 +154,8 @@ func TestNotifier_SendNtfy(t *testing.T) {
 		t.Fatalf("Notify: %v", err)
 	}
 
-	if receivedHeaders.Get("Title") != "StreamMon: Test Rule" {
-		t.Errorf("Title header = %q, want 'StreamMon: Test Rule'", receivedHeaders.Get("Title"))
+	if receivedHeaders.Get("Title") != "Faeryn: Test Rule" {
+		t.Errorf("Title header = %q, want 'Faeryn: Test Rule'", receivedHeaders.Get("Title"))
 	}
 	if receivedHeaders.Get("Priority") != "urgent" {
 		t.Errorf("Priority = %q, want urgent", receivedHeaders.Get("Priority"))

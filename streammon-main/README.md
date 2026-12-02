@@ -1,6 +1,8 @@
-# StreamMon
+# Faeryn
 
-StreamMon is a self-hosted media server management and monitoring platform for Plex, Emby, and Jellyfin. It provides real-time stream monitoring, watch history analytics, account sharing detection, library maintenance automation, and Overseerr / Seerr integration -- all packaged as a single Go binary with an embedded React frontend, deployed via Docker Compose.
+<p align="center"><img src="web/src/assets/faeryn-wordmark-color.png" alt="Faeryn" height="80"></p>
+
+Faeryn is a self-hosted media server management and monitoring platform for Plex, Emby, and Jellyfin. It provides real-time stream monitoring, watch history analytics, account sharing detection, library maintenance automation, and Overseerr / Seerr integration -- all packaged as a single Go binary with an embedded React frontend, deployed via Docker Compose.
 
 Typical memory footprint is usually less than 20 MB. No runtime dependencies, no separate database process -- just a compiled Go binary with embedded SQLite and static frontend assets.
 
@@ -16,9 +18,9 @@ Typical memory footprint is usually less than 20 MB. No runtime dependencies, no
 
 ```yaml
 services:
-  streammon:
-    image: ghcr.io/darthnorse/streammon:latest
-    container_name: streammon
+  faeryn:
+    image: ghcr.io/lueroux/faeryn-dash:latest
+    container_name: faeryn
     ports:
       - "7935:7935"
     volumes:
@@ -75,32 +77,32 @@ Open `http://localhost:7935` in your browser. On first launch you will be prompt
 
 ## Documentation
 
-Full documentation is available in the [Wiki](https://github.com/darthnorse/streammon/wiki), including:
+Full documentation is available in the [Wiki](https://github.com/lueroux/faeryn-dash/wiki), including:
 
-- [Configuration](https://github.com/darthnorse/streammon/wiki/Configuration) -- Environment variables and data directories
-- [Media Server Setup](https://github.com/darthnorse/streammon/wiki/Media-Server-Setup) -- Adding Plex, Emby, and Jellyfin servers
-- [Authentication](https://github.com/darthnorse/streammon/wiki/Authentication) -- Provider setup and account linking
-- [Overseerr / Seerr Integration](https://github.com/darthnorse/streammon/wiki/Overseerr-and-Seerr-Integration) -- Media requests and per-user request attribution
-- [GeoIP Geolocation](https://github.com/darthnorse/streammon/wiki/GeoIP-Geolocation) -- Stream maps and location tracking
-- [Sharing Detection Rules](https://github.com/darthnorse/streammon/wiki/Sharing-Detection-Rules) -- Rule types, trust scores, and household locations
-- [Notifications](https://github.com/darthnorse/streammon/wiki/Notifications) -- Discord, webhooks, Pushover, and Ntfy
-- [Library Maintenance](https://github.com/darthnorse/streammon/wiki/Library-Maintenance) -- Criteria, cascade deletion, and scheduling
-- [Calendar](https://github.com/darthnorse/streammon/wiki/Calendar) -- Sonarr-powered episode calendar
-- [Tautulli Import](https://github.com/darthnorse/streammon/wiki/Tautulli-Import) -- Importing historical watch data
-- [Reverse Proxy](https://github.com/darthnorse/streammon/wiki/Reverse-Proxy) -- CORS and X-Forwarded-For setup
-- [Development](https://github.com/darthnorse/streammon/wiki/Development) -- Building from source
+- [Configuration](https://github.com/lueroux/faeryn-dash/wiki/Configuration) -- Environment variables and data directories
+- [Media Server Setup](https://github.com/lueroux/faeryn-dash/wiki/Media-Server-Setup) -- Adding Plex, Emby, and Jellyfin servers
+- [Authentication](https://github.com/lueroux/faeryn-dash/wiki/Authentication) -- Provider setup and account linking
+- [Overseerr / Seerr Integration](https://github.com/lueroux/faeryn-dash/wiki/Overseerr-and-Seerr-Integration) -- Media requests and per-user request attribution
+- [GeoIP Geolocation](https://github.com/lueroux/faeryn-dash/wiki/GeoIP-Geolocation) -- Stream maps and location tracking
+- [Sharing Detection Rules](https://github.com/lueroux/faeryn-dash/wiki/Sharing-Detection-Rules) -- Rule types, trust scores, and household locations
+- [Notifications](https://github.com/lueroux/faeryn-dash/wiki/Notifications) -- Discord, webhooks, Pushover, and Ntfy
+- [Library Maintenance](https://github.com/lueroux/faeryn-dash/wiki/Library-Maintenance) -- Criteria, cascade deletion, and scheduling
+- [Calendar](https://github.com/lueroux/faeryn-dash/wiki/Calendar) -- Sonarr-powered episode calendar
+- [Tautulli Import](https://github.com/lueroux/faeryn-dash/wiki/Tautulli-Import) -- Importing historical watch data
+- [Reverse Proxy](https://github.com/lueroux/faeryn-dash/wiki/Reverse-Proxy) -- CORS and X-Forwarded-For setup
+- [Development](https://github.com/lueroux/faeryn-dash/wiki/Development) -- Building from source
 
 ## API
 
-Interactive API documentation is served by every StreamMon instance at `/docs`:
+Interactive API documentation is served by every Faeryn instance at `/docs`:
 
-- **Browser:** `http://your-streammon-host:7935/docs` -- Redoc UI with searchable endpoint list and request/response examples.
-- **Spec:** `http://your-streammon-host:7935/openapi.yaml` -- OpenAPI 3.0 YAML.
+- **Browser:** `http://your-faeryn-host:7935/docs` -- Redoc UI with searchable endpoint list and request/response examples.
+- **Spec:** `http://your-faeryn-host:7935/openapi.yaml` -- OpenAPI 3.0 YAML.
 
 Generate an admin API key in **Settings → API**, then send it in the `X-API-Key` header:
 
 ```bash
-curl -H 'X-API-Key: sm_…' http://your-streammon-host:7935/api/me
+curl -H 'X-API-Key: sm_…' http://your-faeryn-host:7935/api/me
 ```
 
 The `/docs` page is public (no login required) so external integrations can read the spec without an account.
@@ -113,6 +115,8 @@ The `/docs` page is public (no login required) so external integrations can read
 - **Deployment:** Docker Compose, multi-stage build (Node 20 > Go 1.24 > Alpine)
 
 ## Acknowledgments
+
+Faeryn is a fork of [StreamMon](https://github.com/darthnorse/streammon) by darthnorse, distributed under the GNU GPL v3.
 
 This project has been developed with AI assistance using [Claude Code](https://claude.ai/claude-code).
 

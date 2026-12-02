@@ -135,7 +135,7 @@ func (s *Server) getPlexTVFriends(ctx context.Context) ([]models.MediaUser, erro
 func (s *Server) setPlexTVHeaders(req *http.Request) {
 	req.Header.Set("X-Plex-Token", s.token)
 	req.Header.Set("X-Plex-Client-Identifier", "streammon")
-	req.Header.Set("X-Plex-Product", "StreamMon")
+	req.Header.Set("X-Plex-Product", "Faeryn")
 	req.Header.Set("X-Plex-Version", "1.0.0")
 }
 

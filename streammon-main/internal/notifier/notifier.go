@@ -108,7 +108,7 @@ func (n *Notifier) sendDiscord(ctx context.Context, ch models.NotificationChanne
 				},
 				"timestamp": v.OccurredAt.Format(time.RFC3339),
 				"footer": map[string]string{
-					"text": "StreamMon Rules Engine",
+					"text": "Faeryn Rules Engine",
 				},
 			},
 		},
@@ -185,7 +185,7 @@ func (n *Notifier) sendPushover(ctx context.Context, ch models.NotificationChann
 	form := url.Values{}
 	form.Set("token", config.APIToken)
 	form.Set("user", config.UserKey)
-	form.Set("title", fmt.Sprintf("StreamMon: %s", v.RuleName))
+	form.Set("title", fmt.Sprintf("Faeryn: %s", v.RuleName))
 	form.Set("message", fmt.Sprintf("%s\n\nUser: %s\nConfidence: %.0f%%", v.Message, v.UserName, v.ConfidenceScore))
 	form.Set("priority", priority)
 	form.Set("timestamp", fmt.Sprintf("%d", v.OccurredAt.Unix()))
@@ -237,7 +237,7 @@ func (n *Notifier) sendNtfy(ctx context.Context, ch models.NotificationChannel, 
 	if err != nil {
 		return fmt.Errorf("creating request: %w", err)
 	}
-	req.Header.Set("Title", fmt.Sprintf("StreamMon: %s", v.RuleName))
+	req.Header.Set("Title", fmt.Sprintf("Faeryn: %s", v.RuleName))
 	req.Header.Set("Priority", priority)
 	req.Header.Set("Tags", string(v.Severity))
 
@@ -289,7 +289,7 @@ func (n *Notifier) TestChannel(ctx context.Context, ch *models.NotificationChann
 		RuleName:        "Test Rule",
 		UserName:        "test_user",
 		Severity:        models.SeverityInfo,
-		Message:         "This is a test notification from StreamMon",
+		Message:         "This is a test notification from Faeryn",
 		ConfidenceScore: 100,
 		OccurredAt:      time.Now().UTC(),
 	}

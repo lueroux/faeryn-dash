@@ -12,8 +12,8 @@ func TestSetAuth(t *testing.T) {
 		token string
 		want  string
 	}{
-		{"with token", "abc123", `MediaBrowser Client="StreamMon", Device="StreamMon", DeviceId="streammon-7", Version="1.0", Token="abc123"`},
-		{"login without token", "", `MediaBrowser Client="StreamMon", Device="StreamMon", DeviceId="streammon-7", Version="1.0"`},
+		{"with token", "abc123", `MediaBrowser Client="Faeryn", Device="Faeryn", DeviceId="streammon-7", Version="1.0", Token="abc123"`},
+		{"login without token", "", `MediaBrowser Client="Faeryn", Device="Faeryn", DeviceId="streammon-7", Version="1.0"`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

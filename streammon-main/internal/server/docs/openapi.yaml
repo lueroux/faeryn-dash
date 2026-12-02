@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: StreamMon API
+  title: Faeryn API
   description: |
-    Programmatic access to StreamMon — a Tautulli-style monitor for Plex, Emby, and Jellyfin.
+    Programmatic access to Faeryn — a Tautulli-style monitor for Plex, Emby, and Jellyfin.
 
     ## Authentication
 
@@ -34,8 +34,8 @@ info:
     timezone client-side.
   version: "1.0.0"
   contact:
-    name: StreamMon
-    url: https://github.com/darthnorse/streammon
+    name: Faeryn
+    url: https://github.com/lueroux/faeryn-dash
 
 servers:
   - url: /
@@ -87,7 +87,7 @@ paths:
   /api/servers:
     get:
       summary: List servers
-      description: All Plex / Emby / Jellyfin servers configured in StreamMon.
+      description: All Plex / Emby / Jellyfin servers configured in Faeryn.
       tags: [Servers]
       responses:
         '200':
@@ -305,7 +305,7 @@ paths:
   /api/users:
     get:
       summary: List users
-      description: All users known to StreamMon, with aggregate watch counts.
+      description: All users known to Faeryn, with aggregate watch counts.
       tags: [Users]
       responses:
         '200':

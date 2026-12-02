@@ -234,7 +234,7 @@ func main() {
 	defer sch.Stop()
 
 	go func() {
-		log.Printf("StreamMon %s listening on %s", Version, listenAddr)
+		log.Printf("Faeryn %s listening on %s", Version, listenAddr)
 		if err := httpServer.ListenAndServe(); err != http.ErrServerClosed {
 			log.Fatal(err)
 		}

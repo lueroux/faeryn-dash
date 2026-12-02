@@ -11,7 +11,7 @@ import { useSessions } from '../context/SessionsContext'
 const mockUseSessions = vi.mocked(useSessions)
 
 afterEach(() => {
-  document.title = 'StreamMon'
+  document.title = 'Faeryn'
   vi.restoreAllMocks()
 })
 
@@ -19,7 +19,7 @@ describe('TabTitle', () => {
   it('keeps base title when no streams', () => {
     mockUseSessions.mockReturnValue({ sessions: [], connected: true })
     render(<TabTitle />)
-    expect(document.title).toBe('StreamMon')
+    expect(document.title).toBe('Faeryn')
   })
 
   it('shows singular noun for one stream', () => {
@@ -28,7 +28,7 @@ describe('TabTitle', () => {
       connected: true,
     })
     render(<TabTitle />)
-    expect(document.title).toBe('StreamMon | 1 stream')
+    expect(document.title).toBe('Faeryn | 1 stream')
   })
 
   it('shows plural noun for multiple streams', () => {
@@ -40,7 +40,7 @@ describe('TabTitle', () => {
       connected: true,
     })
     render(<TabTitle />)
-    expect(document.title).toBe('StreamMon | 2 streams')
+    expect(document.title).toBe('Faeryn | 2 streams')
   })
 
   it('resets title on unmount', () => {
@@ -49,8 +49,8 @@ describe('TabTitle', () => {
       connected: true,
     })
     const { unmount } = render(<TabTitle />)
-    expect(document.title).toBe('StreamMon | 1 stream')
+    expect(document.title).toBe('Faeryn | 1 stream')
     unmount()
-    expect(document.title).toBe('StreamMon')
+    expect(document.title).toBe('Faeryn')
   })
 })

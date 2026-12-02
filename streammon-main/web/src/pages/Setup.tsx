@@ -8,6 +8,7 @@ import { EncryptionWarning } from '../components/EncryptionWarning'
 import { BackButton } from '../components/shared/BackButton'
 import { PlexSignInSetup } from '../components/PlexSignInSetup'
 import { MediaServerSignIn } from '../components/MediaServerSignIn'
+import { BrandLogo, BRAND_NAME } from '../components/BrandLogo'
 import type { User } from '../types'
 
 type SetupMethod = 'local' | 'plex' | 'emby' | 'jellyfin' | null
@@ -61,8 +62,10 @@ export function Setup() {
       <div className="w-full max-w-md">
         <EncryptionWarning />
         <div className="text-center mb-8">
-          <img src="/android-chrome-192x192.png" alt="StreamMon" className="w-16 h-16 mx-auto mb-4" />
-          <h1 className="text-3xl font-bold mb-2">Welcome to StreamMon</h1>
+          <div className="flex justify-center mb-4">
+            <BrandLogo className="h-14" alt="" />
+          </div>
+          <h1 className="text-3xl font-bold mb-2">Welcome to {BRAND_NAME}</h1>
           <p className="text-muted dark:text-muted-dark">
             Let's set up your admin account to get started.
           </p>
@@ -186,7 +189,7 @@ export function Setup() {
             <div className="space-y-4">
               <BackButton onClick={goBack} variant="text" />
               <p className="text-sm text-muted dark:text-muted-dark">
-                Sign in with an Emby admin account to create the StreamMon admin.
+                Sign in with an Emby admin account to create the Faeryn admin.
               </p>
               <MediaServerSignIn
                 serverType="emby"
@@ -201,7 +204,7 @@ export function Setup() {
             <div className="space-y-4">
               <BackButton onClick={goBack} variant="text" />
               <p className="text-sm text-muted dark:text-muted-dark">
-                Sign in with a Jellyfin admin account to create the StreamMon admin.
+                Sign in with a Jellyfin admin account to create the Faeryn admin.
               </p>
               <MediaServerSignIn
                 serverType="jellyfin"

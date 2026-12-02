@@ -124,7 +124,7 @@ export function APIAccessSettings() {
       <div>
         <h3 className="font-semibold text-base">API Key</h3>
         <p className="text-sm text-muted dark:text-muted-dark mt-1">
-          Grants full admin-level access to all StreamMon APIs. Use the <code className="font-mono text-xs px-1 py-0.5 rounded bg-gray-100 dark:bg-white/10">X-API-Key</code> request header.
+          Grants full admin-level access to all Faeryn APIs. Use the <code className="font-mono text-xs px-1 py-0.5 rounded bg-gray-100 dark:bg-white/10">X-API-Key</code> request header.
         </p>
       </div>
 

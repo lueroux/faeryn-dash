@@ -6,6 +6,7 @@ import { ThemeToggle } from './ThemeToggle'
 import { ProfileModal } from './ProfileModal'
 import { TabTitle } from './TabTitle'
 import { UserAvatar } from './UserAvatar'
+import { BrandLogo } from './BrandLogo'
 import { useAuth } from '../context/AuthContext'
 import { SessionsProvider } from '../context/SessionsContext'
 import { useFetch } from '../hooks/useFetch'
@@ -52,10 +53,7 @@ export function Layout() {
                             border-b border-border dark:border-border-dark
                             bg-panel dark:bg-panel-dark sticky top-0 z-40">
             <div className="flex items-center gap-2.5">
-              <img src="/android-chrome-192x192.png" alt="" className="w-7 h-7" />
-              <span className="text-accent font-mono font-semibold text-sm tracking-widest uppercase">
-                StreamMon
-              </span>
+              <BrandLogo className="h-6" />
             </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />

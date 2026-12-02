@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext'
 import { EncryptionWarning } from '../components/EncryptionWarning'
 import { BackButton } from '../components/shared/BackButton'
 import { LoadingScreen } from '../components/LoadingScreen'
+import { BrandLogo } from '../components/BrandLogo'
 import { PlexSignInLogin } from '../components/PlexSignInLogin'
 import { MediaServerSignIn } from '../components/MediaServerSignIn'
 import type { User } from '../types'
@@ -88,8 +89,9 @@ export function Login() {
       <div className="w-full max-w-md">
         <EncryptionWarning />
         <div className="text-center mb-8">
-          <img src="/android-chrome-192x192.png" alt="StreamMon" className="w-16 h-16 mx-auto mb-4" />
-          <h1 className="text-3xl font-bold mb-2">StreamMon</h1>
+          <h1 className="flex justify-center mb-4">
+            <BrandLogo className="h-14" />
+          </h1>
           <p className="text-muted dark:text-muted-dark">Sign in to continue</p>
         </div>
 

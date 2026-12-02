@@ -18,9 +18,9 @@ export default {
           dark: '#2a2d3a',
         },
         accent: {
-          DEFAULT: '#00e5ff',
-          dim: '#00b8d4',
-          glow: 'rgba(0, 229, 255, 0.15)',
+          DEFAULT: '#ff16a5',
+          dim: '#d6008a',
+          glow: 'rgba(255, 22, 165, 0.15)',
         },
         warn: {
           DEFAULT: '#ffab00',

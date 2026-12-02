@@ -1,12 +1,12 @@
-# StreamMon - Media Server Monitoring
+# Faeryn - Media Server Monitoring
 # Copy this file to docker-compose.yml and run: docker compose up -d
 #
 # First run will prompt you to create an admin account at http://localhost:7935
 
 services:
-  streammon:
-    image: ghcr.io/darthnorse/streammon:latest
-    container_name: streammon
+  faeryn:
+    image: ghcr.io/lueroux/faeryn-dash:latest
+    container_name: faeryn
     ports:
       - "7935:7935"
     volumes:

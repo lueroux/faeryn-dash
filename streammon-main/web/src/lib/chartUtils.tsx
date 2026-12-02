@@ -2,11 +2,11 @@ import type { ChartTooltipPayloadItem, PieTooltipPayloadItem } from '../types'
 
 // Shared color palette for charts
 export const CHART_COLORS = [
-  '#00e5ff', // cyan
+  '#ff16a5', // pink (brand)
   '#a78bfa', // purple
   '#34d399', // green
   '#ffab00', // amber
-  '#f472b6', // pink
+  '#22d3ee', // cyan
   '#fb923c', // orange
   '#60a5fa', // blue
   '#f87171', // red

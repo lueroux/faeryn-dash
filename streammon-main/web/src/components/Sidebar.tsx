@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { ThemeToggle } from './ThemeToggle'
 import { UserAvatar } from './UserAvatar'
+import { BrandLogo } from './BrandLogo'
 import { visibleNavLinks, navIconMap, resolveNavLabel } from '../lib/constants'
 import type { IntegrationStatus } from '../lib/constants'
 import { useAuth } from '../context/AuthContext'
@@ -46,10 +47,7 @@ export function Sidebar({ onOpenProfile, integrations, pendingCount }: SidebarPr
                       border-r border-border dark:border-border-dark
                       bg-panel dark:bg-panel-dark">
       <div className="flex items-center gap-2.5 px-5 h-16 border-b border-border dark:border-border-dark">
-        <img src="/android-chrome-192x192.png" alt="" className="w-7 h-7" />
-        <span className="text-accent font-mono font-semibold text-sm tracking-widest uppercase">
-          StreamMon
-        </span>
+        <BrandLogo className="h-7" />
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-1">

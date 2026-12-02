@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-const defaultReleaseAPI = "https://api.github.com/repos/darthnorse/streammon/releases/latest"
+const defaultReleaseAPI = "https://api.github.com/repos/lueroux/faeryn-dash/releases/latest"
 
 // Info holds version information returned by the API.
 type Info struct {
@@ -130,7 +130,7 @@ func (c *Checker) check(ctx context.Context) {
 		log.Printf("version check: %v", err)
 		return
 	}
-	req.Header.Set("User-Agent", "StreamMon/"+c.current)
+	req.Header.Set("User-Agent", "Faeryn/"+c.current)
 
 	resp, err := c.client.Do(req)
 	if err != nil {

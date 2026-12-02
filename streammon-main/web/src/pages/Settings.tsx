@@ -527,7 +527,7 @@ export function Settings() {
           <IntegrationCard
             name="Overseerr / Seerr"
             icon="&#127916;"
-            description="Connect to Overseerr / Seerr to enable media requests for Plex, Jellyfin, and Emby directly from StreamMon."
+            description="Connect to Overseerr / Seerr to enable media requests for Plex, Jellyfin, and Emby directly from Faeryn."
             settings={overseerr}
             loading={overseerrLoading}
             error={overseerrFetchError}

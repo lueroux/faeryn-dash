@@ -164,7 +164,7 @@ func (p *PlexProvider) doPlexRequest(ctx context.Context, token, path string, re
 	}
 	req.Header.Set("X-Plex-Token", token)
 	req.Header.Set("X-Plex-Client-Identifier", "streammon-server")
-	req.Header.Set("X-Plex-Product", "StreamMon")
+	req.Header.Set("X-Plex-Product", "Faeryn")
 	req.Header.Set("X-Plex-Version", "1.0")
 	req.Header.Set("Accept", "application/json")
 

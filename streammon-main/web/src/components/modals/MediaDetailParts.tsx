@@ -11,7 +11,7 @@ export const serverAccent: Record<string, { bar: string; badge: string }> = {
   jellyfin: { bar: 'bg-jellyfin', badge: 'bg-jellyfin/20 text-purple-700 dark:text-purple-300' },
 }
 
-export const defaultAccent = { bar: 'bg-accent', badge: 'bg-accent/20 text-blue-700 dark:text-blue-300' }
+export const defaultAccent = { bar: 'bg-accent', badge: 'bg-accent/20 text-pink-800 dark:text-pink-200' }
 
 export const mediaTypeIcons: Record<string, string> = { movie: '🎬', episode: '📺' }
 
